@@ -2,40 +2,31 @@ import { createGlobalStyle } from "styled-components";
 import { theme } from "./theme";
 
 export const GlobalStyles = createGlobalStyle`
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;600&family=Playfair+Display:wght@700&display=swap');
-
   * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
   }
 
-  body {
-    background-color: ${theme.colors.secondary};
-    color: ${theme.colors.primary};
+  html, body {
+    background-color: ${theme.colors.bg};
+    color: ${theme.colors.text};
     font-family: ${theme.fonts.body};
     line-height: 1.6;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: ${theme.fonts.headings};
-    font-weight: 700;
-    margin-bottom: 1rem;
-    color: ${theme.colors.primary};
-  }
-
-  h2 {
-    font-family: ${theme.fonts.subheadings};
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-size: 1.5rem;
+    color: ${theme.colors.text};
+    letter-spacing: -0.02em;
   }
 
-  p {
-    margin-bottom: 1.5rem;
-    color: ${theme.colors.muted};
+  code, pre {
+    font-family: ${theme.fonts.mono};
   }
 
   a {
@@ -44,30 +35,46 @@ export const GlobalStyles = createGlobalStyle`
     transition: ${theme.transitions.standard};
   }
 
-  ul {
-    list-style: none;
-  }
-
   button {
     cursor: pointer;
     border: none;
     outline: none;
+    background: none;
     font-family: ${theme.fonts.body};
+    color: inherit;
     transition: ${theme.transitions.standard};
   }
 
-  /* Custom Scrollbar */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid ${theme.colors.accent};
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
   ::-webkit-scrollbar {
-    width: 8px;
+    width: 6px;
+    height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: ${theme.colors.secondary};
+    background: ${theme.colors.bg};
   }
   ::-webkit-scrollbar-thumb {
-    background: ${theme.colors.muted};
-    border-radius: 4px;
+    background: rgba(156, 163, 175, 0.25);
+    border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: ${theme.colors.primary};
+    background: rgba(101, 246, 193, 0.5);
   }
 `;
