@@ -4,6 +4,7 @@ const dotenv = require("dotenv");
 const nodemailer = require("nodemailer");
 const { Pool } = require("pg");
 const path = require("path");
+const fs = require("fs");
 
 dotenv.config();
 
@@ -17,7 +18,7 @@ app.set("trust proxy", 1);
 // Basic security headers
 app.use((req, res, next) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
-  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("X-Frame-Options", "SAMEORIGIN");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   next();
 });
@@ -159,6 +160,39 @@ app.get("/api/health", (req, res) => {
   });
 });
 
+const LOCAL_SUBMISSIONS_PATH = path.join(__dirname, "../data/submissions.json");
+
+const readLocalSubmissions = () => {
+  try {
+    if (!fs.existsSync(LOCAL_SUBMISSIONS_PATH)) {
+      return [];
+    }
+    const raw = fs.readFileSync(LOCAL_SUBMISSIONS_PATH, "utf8");
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
+
+const appendLocalSubmission = (entry) => {
+  try {
+    const dir = path.dirname(LOCAL_SUBMISSIONS_PATH);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    const existing = readLocalSubmissions();
+    existing.unshift(entry);
+    fs.writeFileSync(
+      LOCAL_SUBMISSIONS_PATH,
+      JSON.stringify(existing.slice(0, 200), null, 2),
+      "utf8"
+    );
+  } catch (err) {
+    console.warn("Could not write local submission store:", err.message);
+  }
+};
+
 // Contact API Handler
 const handleContactSubmission = async (req, res) => {
   try {
@@ -201,12 +235,31 @@ const handleContactSubmission = async (req, res) => {
       });
     }
 
-    // Optional DB persistence
+    // Optional DB persistence (falls back to local JSON if DB is unavailable)
+    let savedToDb = false;
     if (pool) {
-      await pool.query(
-        "INSERT INTO portfolio (name, email, socialMedia, message) VALUES ($1, $2, $3, $4)",
-        [name, email, projectType, message]
-      );
+      try {
+        await pool.query(
+          "INSERT INTO portfolio (name, email, socialMedia, message) VALUES ($1, $2, $3, $4)",
+          [name, email, projectType, message]
+        );
+        savedToDb = true;
+      } catch (dbErr) {
+        console.warn("DB insert failed, saving locally:", dbErr.message);
+      }
+    }
+    if (!savedToDb) {
+      appendLocalSubmission({
+        id: Date.now(),
+        name,
+        email,
+        projectType,
+        company: company || null,
+        budget: budget || null,
+        timeline: timeline || null,
+        message,
+        createdAt: new Date().toISOString(),
+      });
     }
 
     // Email delivery
@@ -260,6 +313,48 @@ const handleContactSubmission = async (req, res) => {
 
 app.post("/api/contact", contactRateLimiter, handleContactSubmission);
 app.post("/api/form/submit", contactRateLimiter, handleContactSubmission);
+
+// List Form Submissions
+app.get("/api/form/submissions", async (req, res) => {
+  try {
+    if (pool) {
+      try {
+        const result = await pool.query(
+          "SELECT * FROM portfolio ORDER BY id DESC LIMIT 100"
+        );
+        const submissions = result.rows.map((row) => ({
+          id: row.id,
+          name: row.name,
+          email: row.email,
+          projectType: row.socialmedia || row.socialMedia || row.projectType || "Inquiry",
+          message: row.message,
+          createdAt: row.createdat || row.createdAt || null,
+        }));
+        return res.status(200).json({
+          success: true,
+          source: "postgres",
+          submissions,
+        });
+      } catch (dbErr) {
+        console.warn("DB read failed, falling back to local store:", dbErr.message);
+      }
+    }
+
+    const submissions = readLocalSubmissions();
+    return res.status(200).json({
+      success: true,
+      source: "local",
+      submissions,
+    });
+  } catch (error) {
+    console.error("Failed to fetch submissions:", error.message);
+    return res.status(500).json({
+      success: false,
+      message: "Unable to load submissions.",
+      submissions: [],
+    });
+  }
+});
 
 // Serve React App in production
 const buildPath = path.join(__dirname, "../../client/build");

@@ -71,6 +71,12 @@ const RightGroup = styled.div`
   align-items: center;
   gap: 0.65rem;
   position: relative;
+
+  @media (max-width: 580px) {
+    .hide-xs {
+      display: none;
+    }
+  }
 `;
 
 const UtilityBtn = styled.button<{ $active?: boolean }>`
@@ -148,6 +154,7 @@ const FallbackNav: React.FC<FallbackNavProps> = ({
     { label: "About", section: "about" },
     { label: "Skills", section: "skills" },
     { label: "Projects", section: "projects" },
+    { label: "Experience", section: "experience" },
     { label: "Resume", section: "resume" },
     { label: "Contact", section: "contact" },
   ];
@@ -178,6 +185,15 @@ const FallbackNav: React.FC<FallbackNavProps> = ({
           className="hide-xs"
         >
           CTRL+K
+        </UtilityBtn>
+
+        <UtilityBtn
+          onClick={() => onNavigate("resume")}
+          $active={activeSection === "resume"}
+          aria-label="Open Resume"
+          className="hide-xs"
+        >
+          Resume
         </UtilityBtn>
 
         <ContactCta onClick={() => onNavigate("contact")}>

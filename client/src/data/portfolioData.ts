@@ -1,14 +1,14 @@
-import EventImg from "../assets/images/EventNexus.png";
-import ConvertlyImg from "../assets/images/Convertly.png";
-import ClientFlowImg from "../assets/images/ClientFlow.png";
-import WaitlistImg from "../assets/images/WaitlistWebsites.png";
-import VoidImg from "../assets/images/Void.png";
-import ToForeverImg from "../assets/images/ToMyForever.png";
-import AdaptoWebImg from "../assets/images/AdaptoWeb.png";
-import EcommerceImg from "../assets/images/Ecommerce.png";
-import QuizImg from "../assets/images/Quiz.png";
-import QuizJavaImg from "../assets/images/QuizJava.png";
-import PortfolioImg from "../assets/images/Portfolio.png";
+import EventImg from "../assets/images/EventNexus.jpg";
+import ConvertlyImg from "../assets/images/Convertly.jpg";
+import ClientFlowImg from "../assets/images/ClientFlow.jpg";
+import WaitlistImg from "../assets/images/WaitlistWebsites.jpg";
+import VoidImg from "../assets/images/Void.jpg";
+import ToForeverImg from "../assets/images/ToMyForever.jpg";
+import AdaptoWebImg from "../assets/images/AdaptoWeb.jpg";
+import EcommerceImg from "../assets/images/Ecommerce.jpg";
+import QuizImg from "../assets/images/Quiz.jpg";
+import QuizJavaImg from "../assets/images/QuizJava.jpg";
+import PortfolioImg from "../assets/images/Portfolio.jpg";
 
 export type WorkspaceSection =
   | "desk"
@@ -21,7 +21,8 @@ export type WorkspaceSection =
   | "experience"
   | "resume"
   | "contact"
-  | "learning";
+  | "learning"
+  | "form";
 
 export type PreviewDevice = "laptop" | "monitor" | "phone";
 
@@ -340,29 +341,29 @@ export const stickyNotesData = [
   {
     id: "note-01",
     label: "Note 01",
-    title: "Things I'm currently learning...",
-    target: "learning" as WorkspaceSection,
-    color: "#F4C98A",
-  },
-  {
-    id: "note-02",
-    label: "Note 02",
-    title: "Build something useful.",
+    title: "Full Stack Developer",
     target: "about" as WorkspaceSection,
     color: "#65F6C1",
   },
   {
+    id: "note-02",
+    label: "Note 02",
+    title: "2+ Years Experience",
+    target: "experience" as WorkspaceSection,
+    color: "#6EA8FE",
+  },
+  {
     id: "note-03",
     label: "Note 03",
-    title: "Things I've built ↓",
-    target: "projects" as WorkspaceSection,
-    color: "#6EA8FE",
+    title: "Laravel & React",
+    target: "skills" as WorkspaceSection,
+    color: "#F4C98A",
   },
   {
     id: "note-04",
     label: "Note 04",
-    title: "Available for new projects.",
-    target: "contact" as WorkspaceSection,
+    title: "Building Practical Solutions",
+    target: "projects" as WorkspaceSection,
     color: "#FDE68A",
   },
 ];
