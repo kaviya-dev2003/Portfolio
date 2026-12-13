@@ -136,7 +136,7 @@ const LaptopShell = styled.div`
   }
 `;
 
-const FileSidebar = styled.aside`
+const FileSidebar = styled.aside<{ $mobileOpen: boolean }>`
   background: rgba(11, 13, 17, 0.75);
   border: 1px solid ${theme.colors.border};
   border-radius: ${theme.radii.md};
@@ -145,6 +145,10 @@ const FileSidebar = styled.aside`
   flex-direction: column;
   gap: 0.35rem;
   height: fit-content;
+
+  @media (max-width: 768px) {
+    padding: 0.65rem 0.85rem;
+  }
 `;
 
 const SidebarHeader = styled.div`
@@ -154,6 +158,44 @@ const SidebarHeader = styled.div`
   padding: 0.25rem 0.5rem 0.65rem;
   border-bottom: 1px solid ${theme.colors.border};
   margin-bottom: 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  @media (max-width: 768px) {
+    padding: 0.15rem 0.2rem;
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+`;
+
+const MobileSidebarToggle = styled.button`
+  display: none;
+  font-family: ${theme.fonts.mono};
+  font-size: 0.74rem;
+  color: ${theme.colors.accent};
+  padding: 0.2rem 0.45rem;
+  border-radius: 5px;
+  background: rgba(101, 246, 193, 0.1);
+
+  @media (max-width: 768px) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+`;
+
+const SidebarItemsWrap = styled.div<{ $mobileOpen: boolean }>`
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  @media (max-width: 768px) {
+    display: ${(p) => (p.$mobileOpen ? "flex" : "none")};
+    padding-top: 0.5rem;
+    margin-top: 0.4rem;
+    border-top: 1px solid ${theme.colors.border};
+  }
 `;
 
 const FolderItem = styled.button<{ $active?: boolean }>`
@@ -583,6 +625,7 @@ const WorkspacePanels: React.FC<WorkspacePanelsProps> = ({
 }) => {
   const [phoneFilter, setPhoneFilter] = useState<"all" | "phone" | "laptop" | "monitor">("all");
   const [phonePreviewProject, setPhonePreviewProject] = useState<ProjectCaseStudy | null>(null);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
   const windowBodyRef = useRef<HTMLDivElement>(null);
   const phoneScrollRef = useRef<HTMLDivElement>(null);
@@ -597,6 +640,7 @@ const WorkspacePanels: React.FC<WorkspacePanelsProps> = ({
     resetScroll();
     setImageLoaded(false);
     setPhonePreviewProject(null);
+    setMobileNavOpen(false);
   }, [activeSection, selectedProject?.id]);
 
   useLayoutEffect(() => {
@@ -895,13 +939,26 @@ const WorkspacePanels: React.FC<WorkspacePanelsProps> = ({
         <WindowBody ref={windowBodyRef}>
           {isLaptopView && (
             <LaptopShell>
-              <FileSidebar aria-label="Portfolio file explorer">
-                <SidebarHeader>~/portfolio</SidebarHeader>
+              <FileSidebar $mobileOpen={mobileNavOpen} aria-label="Portfolio file explorer">
+                <SidebarHeader>
+                  <span>~/portfolio</span>
+                  <MobileSidebarToggle
+                    type="button"
+                    onClick={() => setMobileNavOpen((prev) => !prev)}
+                    aria-expanded={mobileNavOpen}
+                    aria-label="Toggle portfolio sections"
+                  >
+                    <span>{laptopTab}</span>
+                    <span>{mobileNavOpen ? "✕" : "▾"}</span>
+                  </MobileSidebarToggle>
+                </SidebarHeader>
+                <SidebarItemsWrap $mobileOpen={mobileNavOpen}>
                 <FolderItem
                   $active={!selectedProject && laptopTab === "about"}
                   onClick={() => {
                     onSelectProject(null);
                     onSelectSection("about");
+                    setMobileNavOpen(false);
                   }}
                 >
                   <span>about</span>
@@ -911,6 +968,7 @@ const WorkspacePanels: React.FC<WorkspacePanelsProps> = ({
                   onClick={() => {
                     onSelectProject(null);
                     onSelectSection("skills");
+                    setMobileNavOpen(false);
                   }}
                 >
                   <span>skills</span>
@@ -920,6 +978,7 @@ const WorkspacePanels: React.FC<WorkspacePanelsProps> = ({
                   onClick={() => {
                     onSelectProject(null);
                     onSelectSection("projects");
+                    setMobileNavOpen(false);
                   }}
                 >
                   <span>projects</span>
@@ -929,6 +988,7 @@ const WorkspacePanels: React.FC<WorkspacePanelsProps> = ({
                   onClick={() => {
                     onSelectProject(null);
                     onSelectSection("experience");
+                    setMobileNavOpen(false);
                   }}
                 >
                   <span>experience</span>
@@ -937,6 +997,7 @@ const WorkspacePanels: React.FC<WorkspacePanelsProps> = ({
                   onClick={() => {
                     onSelectProject(null);
                     onSelectSection("resume");
+                    setMobileNavOpen(false);
                   }}
                 >
                   <span>resume.pdf</span>
@@ -945,10 +1006,12 @@ const WorkspacePanels: React.FC<WorkspacePanelsProps> = ({
                   onClick={() => {
                     onSelectProject(null);
                     onSelectSection("contact");
+                    setMobileNavOpen(false);
                   }}
                 >
                   <span>contact</span>
                 </FolderItem>
+                </SidebarItemsWrap>
               </FileSidebar>
 
               <AnimatePresence mode="wait" onExitComplete={resetScroll}>

@@ -72,6 +72,12 @@ const RightGroup = styled.div`
   gap: 0.65rem;
   position: relative;
 
+  @media (max-width: 768px) {
+    .hide-mobile {
+      display: none;
+    }
+  }
+
   @media (max-width: 580px) {
     .hide-xs {
       display: none;
@@ -206,6 +212,7 @@ const FallbackNav: React.FC<FallbackNavProps> = ({
           $active={focusMode}
           aria-label="Toggle Focus Mode"
           title="Headphones Focus Mode"
+          className="hide-mobile"
         >
           {focusMode ? "FOCUS: ON" : "FOCUS: OFF"}
         </UtilityBtn>
@@ -232,6 +239,7 @@ const FallbackNav: React.FC<FallbackNavProps> = ({
             setMenuOpen(false);
             onNavigate("contact");
           }}
+          className="hide-mobile"
         >
           Contact
         </ContactCta>
@@ -246,10 +254,32 @@ const FallbackNav: React.FC<FallbackNavProps> = ({
 
         {menuOpen && (
           <MenuDropdown aria-label="Fallback navigation menu">
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                padding: "0.25rem 0.55rem 0.4rem",
+                borderBottom: `1px solid ${theme.colors.border}`,
+                marginBottom: "0.2rem",
+              }}
+            >
+              <span style={{ fontFamily: theme.fonts.mono, fontSize: "0.7rem", color: theme.colors.muted }}>
+                NAVIGATION
+              </span>
+              <button
+                onClick={() => setMenuOpen(false)}
+                aria-label="Close navigation menu"
+                style={{ fontFamily: theme.fonts.mono, fontSize: "0.75rem", color: theme.colors.accent, padding: "0.15rem 0.35rem" }}
+              >
+                ✕
+              </button>
+            </div>
             {navItems.map((item) => (
               <MenuItem
                 key={item.section}
                 $active={activeSection === item.section}
+                className={item.section === "desk" ? "hide-mobile" : undefined}
                 onClick={() => {
                   onNavigate(item.section);
                   setMenuOpen(false);
