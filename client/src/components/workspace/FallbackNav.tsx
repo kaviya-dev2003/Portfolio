@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
 import { theme } from "../../styles/theme";
 import { developerProfile, WorkspaceSection } from "../../data/portfolioData";
@@ -148,6 +148,34 @@ const FallbackNav: React.FC<FallbackNavProps> = ({
   onToggleFocus,
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuGroupRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [activeSection]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleOutside = (e: MouseEvent | TouchEvent) => {
+      if (
+        menuGroupRef.current &&
+        !menuGroupRef.current.contains(e.target as Node)
+      ) {
+        setMenuOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("touchstart", handleOutside);
+    window.addEventListener("keydown", handleEsc);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("touchstart", handleOutside);
+      window.removeEventListener("keydown", handleEsc);
+    };
+  }, [menuOpen]);
 
   const navItems: { label: string; section: WorkspaceSection }[] = [
     { label: "Workspace", section: "desk" },
@@ -162,14 +190,17 @@ const FallbackNav: React.FC<FallbackNavProps> = ({
   return (
     <NavBar>
       <BrandButton
-        onClick={() => onNavigate("desk")}
+        onClick={() => {
+          setMenuOpen(false);
+          onNavigate("desk");
+        }}
         aria-label="Return to developer workspace"
       >
         <span>{developerProfile.name}</span>
         <StatusPill>STATUS: AVAILABLE</StatusPill>
       </BrandButton>
 
-      <RightGroup>
+      <RightGroup ref={menuGroupRef}>
         <UtilityBtn
           onClick={onToggleFocus}
           $active={focusMode}
@@ -196,7 +227,12 @@ const FallbackNav: React.FC<FallbackNavProps> = ({
           Resume
         </UtilityBtn>
 
-        <ContactCta onClick={() => onNavigate("contact")}>
+        <ContactCta
+          onClick={() => {
+            setMenuOpen(false);
+            onNavigate("contact");
+          }}
+        >
           Contact
         </ContactCta>
 

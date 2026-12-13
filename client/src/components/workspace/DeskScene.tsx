@@ -88,6 +88,11 @@ const SceneWrapper = styled.main<{ $focusMode: boolean; $lampOn: boolean }>`
          ${theme.colors.bg}`};
   filter: ${(p) => (p.$focusMode ? "brightness(0.84) contrast(1.06)" : "none")};
   transition: filter 0.4s ease, background 0.5s ease;
+
+  @media (max-width: 768px) {
+    padding: 6rem 1rem 2rem;
+    justify-content: flex-start;
+  }
 `;
 
 const SubtleHintBar = styled.div`
@@ -1056,13 +1061,48 @@ const MobileWorkspace = styled.section`
 
 const MobileCard = styled.button`
   text-align: left;
-  background: ${theme.colors.surface};
+  background: linear-gradient(160deg, rgba(24, 29, 39, 0.95) 0%, rgba(15, 18, 25, 0.98) 100%);
   border: 1px solid ${theme.colors.border};
   border-radius: ${theme.radii.lg};
-  padding: 1rem 1.15rem;
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  box-shadow: ${theme.shadows.soft};
+
+  &:active {
+    transform: scale(0.985);
+    border-color: ${theme.colors.borderHover};
+  }
+`;
+
+const MobileCardText = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.22rem;
+  flex: 1;
+  min-width: 0;
+`;
+
+const MobileCardThumb = styled.div`
+  width: 78px;
+  height: 54px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0b0d12;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 `;
 
 const MobileContactBanner = styled.button`
@@ -1641,44 +1681,100 @@ const DeskScene: React.FC<DeskSceneProps> = ({
         </MobileContactBanner>
 
         <MobileCard onClick={() => onSelectSection("laptop")}>
-          <span style={{ fontFamily: theme.fonts.mono, fontSize: "0.72rem", color: theme.colors.accent }}>
-            LAPTOP · ~/portfolio
-          </span>
-          <strong>Explore Portfolio &amp; Projects</strong>
-          <span style={{ fontSize: "0.82rem", color: theme.colors.muted }}>
-            About, skills, experience, and full case studies.
-          </span>
+          <MobileCardText>
+            <span style={{ fontFamily: theme.fonts.mono, fontSize: "0.7rem", color: theme.colors.accent }}>
+              LAPTOP · ~/portfolio
+            </span>
+            <strong>Explore Portfolio &amp; Projects</strong>
+            <span style={{ fontSize: "0.8rem", color: theme.colors.muted }}>
+              About, skills, experience, and full case studies.
+            </span>
+          </MobileCardText>
+          <MobileCardThumb>
+            <img src={featuredProject.image} alt={featuredProject.title} loading="lazy" decoding="async" />
+          </MobileCardThumb>
         </MobileCard>
 
         <MobileCard onClick={() => onSelectSection("monitor")}>
-          <span style={{ fontFamily: theme.fonts.mono, fontSize: "0.72rem", color: theme.colors.accentBlue }}>
-            MONITOR · IDE
-          </span>
-          <strong>Technical Stack &amp; Coding Identity</strong>
-          <span style={{ fontSize: "0.82rem", color: theme.colors.muted }}>
-            React, Node.js, Express, Laravel, Java, MongoDB &amp; MySQL.
-          </span>
+          <MobileCardText>
+            <span style={{ fontFamily: theme.fonts.mono, fontSize: "0.7rem", color: theme.colors.accentBlue }}>
+              MONITOR · IDE
+            </span>
+            <strong>Technical Stack &amp; Coding Identity</strong>
+            <span style={{ fontSize: "0.8rem", color: theme.colors.muted }}>
+              React, Node.js, Express, Laravel, Java, MongoDB &amp; MySQL.
+            </span>
+          </MobileCardText>
+          <MobileCardThumb
+            style={{
+              flexDirection: "column",
+              alignItems: "flex-start",
+              padding: "0.35rem 0.45rem",
+              fontFamily: theme.fonts.mono,
+              fontSize: "0.52rem",
+              lineHeight: 1.35,
+              borderColor: "rgba(110, 168, 254, 0.3)",
+            }}
+          >
+            <span style={{ color: "#C792EA" }}>const dev = &#123;</span>
+            <span style={{ color: theme.colors.warmLight, paddingLeft: "4px" }}>React,</span>
+            <span style={{ color: theme.colors.accent, paddingLeft: "4px" }}>Laravel</span>
+            <span style={{ color: theme.colors.muted }}>&#125;;</span>
+          </MobileCardThumb>
         </MobileCard>
 
         <MobileCard onClick={() => onSelectSection("phone")}>
-          <span style={{ fontFamily: theme.fonts.mono, fontSize: "0.72rem", color: theme.colors.accentBlue }}>
-            PHONE · MOBILE UI
-          </span>
-          <strong>Mobile Project Showcase</strong>
+          <MobileCardText>
+            <span style={{ fontFamily: theme.fonts.mono, fontSize: "0.7rem", color: theme.colors.accentBlue }}>
+              PHONE · MOBILE UI
+            </span>
+            <strong>Mobile Project Showcase</strong>
+            <span style={{ fontSize: "0.8rem", color: theme.colors.muted }}>
+              Interactive phone preview of all projects.
+            </span>
+          </MobileCardText>
+          <MobileCardThumb style={{ width: "44px", height: "62px", borderRadius: "10px", padding: "3px", borderWidth: "2px", borderColor: "#414a5c" }}>
+            <img
+              src={mobilePreviewProject.image}
+              alt={mobilePreviewProject.title}
+              loading="lazy"
+              decoding="async"
+              style={{ borderRadius: "6px" }}
+            />
+          </MobileCardThumb>
         </MobileCard>
 
         <MobileCard onClick={() => onSelectSection("resume")}>
-          <span style={{ fontFamily: theme.fonts.mono, fontSize: "0.72rem", color: theme.colors.muted }}>
-            FILE FOLDER · PDF
-          </span>
-          <strong>KAVIYA_RESUME.pdf</strong>
+          <MobileCardText>
+            <span style={{ fontFamily: theme.fonts.mono, fontSize: "0.7rem", color: theme.colors.muted }}>
+              FILE FOLDER · PDF
+            </span>
+            <strong>KAVIYA_RESUME.pdf</strong>
+            <span style={{ fontSize: "0.8rem", color: theme.colors.muted }}>
+              View &amp; download resume
+            </span>
+          </MobileCardText>
+          <MobileCardThumb style={{ background: "linear-gradient(160deg, #2d3443 0%, #1e232e 100%)", flexDirection: "column", gap: "3px" }}>
+            <span style={{ width: "34px", height: "4px", borderRadius: "2px", background: "#f3f3ee" }} />
+            <span style={{ fontFamily: theme.fonts.mono, fontSize: "0.58rem", color: theme.colors.accent }}>PDF</span>
+          </MobileCardThumb>
         </MobileCard>
 
         <MobileCard onClick={() => onSelectSection("experience")}>
-          <span style={{ fontFamily: theme.fonts.mono, fontSize: "0.72rem", color: theme.colors.warmLight }}>
-            EXPERIENCE · 2+ YEARS
-          </span>
-          <strong>Work Timeline &amp; Roles</strong>
+          <MobileCardText>
+            <span style={{ fontFamily: theme.fonts.mono, fontSize: "0.7rem", color: theme.colors.warmLight }}>
+              EXPERIENCE · 2+ YEARS
+            </span>
+            <strong>Work Timeline &amp; Roles</strong>
+            <span style={{ fontSize: "0.8rem", color: theme.colors.muted }}>
+              Backend &amp; Full Stack engineering history
+            </span>
+          </MobileCardText>
+          <MobileCardThumb style={{ flexDirection: "column", gap: "4px", padding: "0.4rem" }}>
+            <span style={{ width: "100%", height: "3px", borderRadius: "2px", background: theme.colors.accent }} />
+            <span style={{ width: "75%", height: "3px", borderRadius: "2px", background: theme.colors.accentBlue, alignSelf: "flex-start" }} />
+            <span style={{ width: "55%", height: "3px", borderRadius: "2px", background: theme.colors.warmLight, alignSelf: "flex-start" }} />
+          </MobileCardThumb>
         </MobileCard>
       </MobileWorkspace>
     </SceneWrapper>
