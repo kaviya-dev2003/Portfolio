@@ -8,7 +8,6 @@ import AdaptoWebImg from "../assets/images/AdaptoWeb.jpg";
 import EcommerceImg from "../assets/images/Ecommerce.jpg";
 import QuizImg from "../assets/images/Quiz.jpg";
 import QuizJavaImg from "../assets/images/QuizJava.jpg";
-import PortfolioImg from "../assets/images/Portfolio.jpg";
 
 export type WorkspaceSection =
   | "desk"
@@ -87,14 +86,14 @@ export const experienceData = [
   {
     role: "Backend Developer",
     company: "Nulinz Technology, Salem",
-    period: "Experience",
+    period: "Apr 2025 - Sep 2025",
     summary:
       "Built scalable backend systems covering export workflows, commerce platforms, logistics, and warehouse management.",
   },
   {
     role: "Full Stack Developer Intern",
     company: "ES EthicSecur SofTec, Salem",
-    period: "Internship",
+    period: "Oct 2024 - Apr 2025",
     summary:
       "Developed responsive websites and admin dashboards, improving brand presence and operational efficiency.",
   },
@@ -313,27 +312,6 @@ export const projectsData: ProjectCaseStudy[] = [
       "Cleanly demonstrates Java OOP fundamentals and state management.",
     github: "https://github.com/kaviya-dev2003/quizmaster-java-application",
     image: QuizImg,
-  },
-  {
-    id: "workspace-portfolio",
-    folderName: "PROJECT_11",
-    title: "Developer Workspace",
-    subtitle: "Interactive 2.5D Portfolio Experience",
-    previewDevice: "laptop",
-    problem:
-      "Conventional portfolios feel static and fail to show how a developer actually thinks and builds.",
-    solution:
-      "Transformed the portfolio into an interactive developer workspace with camera transitions, terminal contact flow, and live object mapping.",
-    features: [
-      "2.5D interactive workspace with camera focus transitions",
-      "Terminal initialization & contact delivery animation",
-      "Keyboard shortcuts (ENTER, ESC, CTRL+K) + fallback menu",
-    ],
-    technology: ["React", "TypeScript", "Framer Motion", "Express", "Nodemailer"],
-    result:
-      "Creates a memorable, functional workspace that demonstrates full-stack engineering.",
-    github: "https://github.com/kaviya-dev2003/Portfolio",
-    image: PortfolioImg,
   },
 ];
 

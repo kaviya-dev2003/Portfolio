@@ -1050,73 +1050,69 @@ const CoffeeBubble = styled(motion.div)`
 const MobileWorkspace = styled.section`
   display: none;
   width: 100%;
-  max-width: 560px;
+  max-width: 520px;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.75rem;
 
   @media (max-width: 768px) {
     display: flex;
   }
 `;
 
-const MobileCard = styled.button`
-  text-align: left;
-  background: linear-gradient(160deg, rgba(24, 29, 39, 0.95) 0%, rgba(15, 18, 25, 0.98) 100%);
-  border: 1px solid ${theme.colors.border};
-  border-radius: ${theme.radii.lg};
-  padding: 0.95rem 1.05rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.9rem;
-  box-shadow: ${theme.shadows.soft};
-
-  &:active {
-    transform: scale(0.985);
-    border-color: ${theme.colors.borderHover};
-  }
-`;
-
-const MobileCardText = styled.div`
+const MobileDeskSurface = styled.div<{ $lampOn: boolean }>`
+  width: 100%;
+  border-radius: 18px;
+  border: 1px solid rgba(244, 244, 240, 0.09);
+  padding: 0.9rem 0.75rem 0.85rem;
   display: flex;
   flex-direction: column;
-  gap: 0.22rem;
-  flex: 1;
-  min-width: 0;
-`;
-
-const MobileCardThumb = styled.div`
-  width: 78px;
-  height: 54px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: #0b0d12;
+  gap: 0.95rem;
+  position: relative;
   overflow: hidden;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+  background:
+    ${(p) =>
+      p.$lampOn
+        ? "radial-gradient(circle at 82% 16%, rgba(244, 201, 138, 0.2) 0%, transparent 45%),"
+        : ""}
+    linear-gradient(
+      180deg,
+      #0e1117 0%,
+      #121620 30%,
+      #090b0f 31%,
+      #202531 32%,
+      #181c26 75%,
+      #11151d 100%
+    );
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 `;
 
-const MobileContactBanner = styled.button`
-  width: 100%;
-  background: ${theme.colors.warmLight};
-  color: ${theme.colors.bg};
-  font-family: ${theme.fonts.mono};
-  font-weight: 700;
-  font-size: 0.88rem;
-  padding: 0.95rem 1.1rem;
-  border-radius: ${theme.radii.md};
+const MobileDeskRow = styled.div`
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  width: 100%;
+`;
+
+const MobileStickyGrid = styled(motion.div)`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  flex: 1;
+`;
+
+const MobileSticky = styled(motion.button)<{ $tint: string; $tilt: string }>`
+  text-align: left;
+  background: linear-gradient(165deg, #232834 0%, #191d26 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-top: 3px solid ${(p) => p.$tint};
+  border-radius: 3px 3px 8px 3px;
+  padding: 0.38rem 0.42rem;
+  transform: rotate(${(p) => p.$tilt});
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+  font-size: 0.62rem;
+  line-height: 1.25;
+  color: ${theme.colors.text};
 `;
 
 const TERMINAL_STATUS = "✓ Server running  ✓ Database connected  ✓ API ready";
@@ -1673,109 +1669,242 @@ const DeskScene: React.FC<DeskSceneProps> = ({
         </DeskFrontRow>
       </DeskCanvas>
 
-      {/* Mobile Interactive Object Cards */}
-      <MobileWorkspace aria-label="Mobile workspace navigation">
-        <MobileContactBanner onClick={() => onSelectSection("contact")}>
-          <span>Let&apos;s Work Together — Contact</span>
-          <span>→</span>
-        </MobileContactBanner>
+      {/* Mobile Interactive 2.5D Desk Scene (Objects, not list cards) */}
+      <MobileWorkspace aria-label="Mobile interactive developer desk">
+        <MobileDeskSurface $lampOn={lampOn}>
+          {/* Top Wall Row: Sticky Notes + Desk Lamp */}
+          <MobileDeskRow style={{ alignItems: "flex-start" }}>
+            <MobileStickyGrid
+              initial="hidden"
+              animate="visible"
+              variants={itemVariants}
+              custom={0}
+            >
+              {stickyNotesData.map((note, idx) => (
+                <MobileSticky
+                  key={note.id}
+                  $tint={note.color}
+                  $tilt={tilts[idx % tilts.length]}
+                  whileTap={{ scale: 0.95, rotate: 0 }}
+                  onClick={() => onSelectSection(note.target)}
+                >
+                  <div style={{ fontFamily: theme.fonts.mono, fontSize: "0.52rem", color: note.color }}>
+                    {note.label}
+                  </div>
+                  <div style={{ fontWeight: 500 }}>{note.title}</div>
+                </MobileSticky>
+              ))}
+            </MobileStickyGrid>
 
-        <MobileCard onClick={() => onSelectSection("laptop")}>
-          <MobileCardText>
-            <span style={{ fontFamily: theme.fonts.mono, fontSize: "0.7rem", color: theme.colors.accent }}>
-              LAPTOP · ~/portfolio
-            </span>
-            <strong>Explore Portfolio &amp; Projects</strong>
-            <span style={{ fontSize: "0.8rem", color: theme.colors.muted }}>
-              About, skills, experience, and full case studies.
-            </span>
-          </MobileCardText>
-          <MobileCardThumb>
-            <img src={featuredProject.image} alt={featuredProject.title} loading="lazy" decoding="async" />
-          </MobileCardThumb>
-        </MobileCard>
+            <InteractiveObject
+              onClick={() => {
+                onToggleLamp();
+                onSelectSection("contact");
+              }}
+              aria-label="Desk Lamp — Open Contact"
+              style={{ width: "82px", flexShrink: 0 }}
+              initial="hidden"
+              animate="visible"
+              variants={itemVariants}
+              custom={1}
+              whileTap={{ scale: 0.94 }}
+            >
+              <svg width="78" height="62" viewBox="0 0 132 96" fill="none" aria-hidden="true">
+                <ellipse cx="96" cy="88" rx="22" ry="5" fill="#171C24" />
+                <path d="M78 86C78 81 86 78 96 78C106 78 114 81 114 86Z" fill="#3B4354" stroke="#576278" strokeWidth="1.5" />
+                <path d="M96 79L114 48L72 22" stroke="#4D576B" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+                <circle cx="114" cy="48" r="4" fill="#D4A662" />
+                <path d="M42 36C42 22 54 15 68 18L76 32L38 43L42 36Z" fill={lampOn ? "#E8BA78" : "#2D3442"} stroke="#5A667D" strokeWidth="2" />
+                <circle cx="54" cy="40" r="5.5" fill={lampOn ? "#FFFBEB" : "#6B7280"} />
+              </svg>
+              <span style={{ fontFamily: theme.fonts.mono, fontSize: "0.54rem", color: theme.colors.warmLight, marginTop: "-6px" }}>
+                CONTACT
+              </span>
+            </InteractiveObject>
+          </MobileDeskRow>
 
-        <MobileCard onClick={() => onSelectSection("monitor")}>
-          <MobileCardText>
-            <span style={{ fontFamily: theme.fonts.mono, fontSize: "0.7rem", color: theme.colors.accentBlue }}>
-              MONITOR · IDE
-            </span>
-            <strong>Technical Stack &amp; Coding Identity</strong>
-            <span style={{ fontSize: "0.8rem", color: theme.colors.muted }}>
-              React, Node.js, Express, Laravel, Java, MongoDB &amp; MySQL.
-            </span>
-          </MobileCardText>
-          <MobileCardThumb
-            style={{
-              flexDirection: "column",
-              alignItems: "flex-start",
-              padding: "0.35rem 0.45rem",
-              fontFamily: theme.fonts.mono,
-              fontSize: "0.52rem",
-              lineHeight: 1.35,
-              borderColor: "rgba(110, 168, 254, 0.3)",
-            }}
+          {/* Center: Cinema Monitor */}
+          <InteractiveObject
+            onClick={() => onSelectSection("monitor")}
+            aria-label="Monitor — Coding Identity"
+            style={{ width: "100%" }}
+            initial="hidden"
+            animate="visible"
+            variants={itemVariants}
+            custom={2}
+            whileTap={{ scale: 0.98 }}
           >
-            <span style={{ color: "#C792EA" }}>const dev = &#123;</span>
-            <span style={{ color: theme.colors.warmLight, paddingLeft: "4px" }}>React,</span>
-            <span style={{ color: theme.colors.accent, paddingLeft: "4px" }}>Laravel</span>
-            <span style={{ color: theme.colors.muted }}>&#125;;</span>
-          </MobileCardThumb>
-        </MobileCard>
+            <MonitorBezel>
+              <MonitorScreen style={{ fontSize: "0.62rem" }}>
+                <EditorTabBar style={{ fontSize: "0.58rem", padding: "0.28rem 0.55rem" }}>
+                  <span style={{ color: theme.colors.accentBlue }}>developer.config.ts</span>
+                  <span style={{ color: theme.colors.accent }}>● TS</span>
+                </EditorTabBar>
+                <EditorBody style={{ padding: "0.45rem 0.6rem" }}>
+                  <div>
+                    <span style={{ color: "#C792EA" }}>const</span>{" "}
+                    <span style={{ color: theme.colors.accentBlue }}>dev</span> = &#123;{" "}
+                    <span style={{ color: theme.colors.warmLight }}>React</span>,{" "}
+                    <span style={{ color: theme.colors.warmLight }}>Node</span>,{" "}
+                    <span style={{ color: theme.colors.warmLight }}>Laravel</span> &#125;;
+                  </div>
+                  <div style={{ marginTop: "0.25rem", color: theme.colors.accent, fontSize: "0.58rem" }}>
+                    {TERMINAL_STATUS.slice(0, typedLength)}
+                    <Cursor />
+                  </div>
+                </EditorBody>
+              </MonitorScreen>
+            </MonitorBezel>
+            <MonitorStandNeck style={{ height: "14px", width: "40px" }} />
+            <MonitorStandBase style={{ width: "110px", height: "7px" }} />
+          </InteractiveObject>
 
-        <MobileCard onClick={() => onSelectSection("phone")}>
-          <MobileCardText>
-            <span style={{ fontFamily: theme.fonts.mono, fontSize: "0.7rem", color: theme.colors.accentBlue }}>
-              PHONE · MOBILE UI
-            </span>
-            <strong>Mobile Project Showcase</strong>
-            <span style={{ fontSize: "0.8rem", color: theme.colors.muted }}>
-              Interactive phone preview of all projects.
-            </span>
-          </MobileCardText>
-          <MobileCardThumb style={{ width: "44px", height: "62px", borderRadius: "10px", padding: "3px", borderWidth: "2px", borderColor: "#414a5c" }}>
-            <img
-              src={mobilePreviewProject.image}
-              alt={mobilePreviewProject.title}
-              loading="lazy"
-              decoding="async"
-              style={{ borderRadius: "6px" }}
-            />
-          </MobileCardThumb>
-        </MobileCard>
+          {/* Mid Desk Row: Laptop + Smartphone */}
+          <MobileDeskRow style={{ alignItems: "flex-end" }}>
+            <InteractiveSurface
+              role="button"
+              tabIndex={0}
+              onClick={() => onSelectSection("laptop")}
+              style={{ flex: 1, minWidth: 0 }}
+              initial="hidden"
+              animate="visible"
+              variants={itemVariants}
+              custom={3}
+              whileTap={{ scale: 0.97 }}
+            >
+              <LaptopLid style={{ width: "94%", padding: "0.4rem 0.4rem 0.3rem" }}>
+                <LaptopDisplay style={{ padding: "0.45rem 0.5rem", fontSize: "0.6rem" }}>
+                  <div style={{ color: theme.colors.accent, marginBottom: "0.25rem" }}>~/portfolio/projects</div>
+                  <LaptopProjectGrid style={{ gridTemplateColumns: "1fr", gap: "0.25rem" }}>
+                    {laptopProjects.slice(0, 2).map((proj) => (
+                      <LaptopProjectChip
+                        key={proj.id}
+                        style={{ fontSize: "0.58rem", padding: "0.2rem 0.35rem" }}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onSelectSection("projects");
+                          onSelectProject(proj);
+                        }}
+                      >
+                        <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                          {proj.title}
+                        </span>
+                        <span style={{ color: theme.colors.accentBlue }}>→</span>
+                      </LaptopProjectChip>
+                    ))}
+                  </LaptopProjectGrid>
+                </LaptopDisplay>
+              </LaptopLid>
+              <LaptopDeck style={{ height: "10px" }} />
+              <LaptopBase style={{ height: "6px" }} />
+            </InteractiveSurface>
 
-        <MobileCard onClick={() => onSelectSection("resume")}>
-          <MobileCardText>
-            <span style={{ fontFamily: theme.fonts.mono, fontSize: "0.7rem", color: theme.colors.muted }}>
-              FILE FOLDER · PDF
-            </span>
-            <strong>KAVIYA_RESUME.pdf</strong>
-            <span style={{ fontSize: "0.8rem", color: theme.colors.muted }}>
-              View &amp; download resume
-            </span>
-          </MobileCardText>
-          <MobileCardThumb style={{ background: "linear-gradient(160deg, #2d3443 0%, #1e232e 100%)", flexDirection: "column", gap: "3px" }}>
-            <span style={{ width: "34px", height: "4px", borderRadius: "2px", background: "#f3f3ee" }} />
-            <span style={{ fontFamily: theme.fonts.mono, fontSize: "0.58rem", color: theme.colors.accent }}>PDF</span>
-          </MobileCardThumb>
-        </MobileCard>
+            <InteractiveObject
+              onClick={() => onSelectSection("phone")}
+              aria-label="Phone — Mobile Project Showcase"
+              style={{ width: "86px", flexShrink: 0 }}
+              initial="hidden"
+              animate="visible"
+              variants={itemVariants}
+              custom={4}
+              whileTap={{ scale: 0.96 }}
+            >
+              <PhoneBody style={{ borderRadius: "16px", padding: "0.28rem" }}>
+                <PhoneScreen style={{ minHeight: "98px", borderRadius: "12px", padding: "0.35rem" }}>
+                  <PhoneNotch style={{ width: "26px", height: "4px", marginBottom: "0.2rem" }} />
+                  <img
+                    src={mobilePreviewProject.image}
+                    alt={mobilePreviewProject.title}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ width: "100%", height: "42px", objectFit: "cover", borderRadius: "4px" }}
+                  />
+                  <div style={{ fontFamily: theme.fonts.mono, fontSize: "0.5rem", color: theme.colors.accent, marginTop: "0.2rem" }}>
+                    MOBILE UI →
+                  </div>
+                </PhoneScreen>
+              </PhoneBody>
+            </InteractiveObject>
+          </MobileDeskRow>
 
-        <MobileCard onClick={() => onSelectSection("experience")}>
-          <MobileCardText>
-            <span style={{ fontFamily: theme.fonts.mono, fontSize: "0.7rem", color: theme.colors.warmLight }}>
-              EXPERIENCE · 2+ YEARS
-            </span>
-            <strong>Work Timeline &amp; Roles</strong>
-            <span style={{ fontSize: "0.8rem", color: theme.colors.muted }}>
-              Backend &amp; Full Stack engineering history
-            </span>
-          </MobileCardText>
-          <MobileCardThumb style={{ flexDirection: "column", gap: "4px", padding: "0.4rem" }}>
-            <span style={{ width: "100%", height: "3px", borderRadius: "2px", background: theme.colors.accent }} />
-            <span style={{ width: "75%", height: "3px", borderRadius: "2px", background: theme.colors.accentBlue, alignSelf: "flex-start" }} />
-            <span style={{ width: "55%", height: "3px", borderRadius: "2px", background: theme.colors.warmLight, alignSelf: "flex-start" }} />
-          </MobileCardThumb>
-        </MobileCard>
+          {/* Front Desk Row: Resume Folder + Keyboard + Coffee */}
+          <MobileDeskRow style={{ alignItems: "flex-end", paddingTop: "0.2rem" }}>
+            <InteractiveObject
+              onClick={() => onSelectSection("resume")}
+              aria-label="Resume Folder"
+              style={{ width: "92px", flexShrink: 0 }}
+              initial="hidden"
+              animate="visible"
+              variants={itemVariants}
+              custom={5}
+              whileTap={{ scale: 0.96 }}
+            >
+              <FolderTab style={{ width: "44px", height: "8px", marginLeft: "6px" }} />
+              <FolderBody style={{ padding: "0.45rem 0.55rem", borderRadius: "4px 7px 7px 7px" }}>
+                <div style={{ fontFamily: theme.fonts.mono, fontSize: "0.55rem", color: theme.colors.accent }}>
+                  RESUME.pdf
+                </div>
+              </FolderBody>
+            </InteractiveObject>
+
+            <InteractiveObject
+              onClick={() => onSelectSection("experience")}
+              aria-label="Keyboard — Experience & Quick Nav"
+              style={{ flex: 1 }}
+              initial="hidden"
+              animate="visible"
+              variants={itemVariants}
+              custom={6}
+              whileTap={{ scale: 0.97 }}
+            >
+              <KeyboardDeck style={{ padding: "0.35rem 0.45rem", gap: "3px" }}>
+                <KeyRow>
+                  <KeyCap $accent style={{ height: "7px" }} />
+                  <KeyCap style={{ height: "7px" }} />
+                  <KeyCap style={{ height: "7px" }} />
+                  <KeyCap style={{ height: "7px" }} />
+                  <KeyCap style={{ height: "7px" }} />
+                </KeyRow>
+                <KeyRow>
+                  <KeyCap style={{ height: "7px" }} />
+                  <KeyCap $wide={3} style={{ height: "7px" }} />
+                  <KeyCap $accent style={{ height: "7px" }} />
+                </KeyRow>
+              </KeyboardDeck>
+            </InteractiveObject>
+
+            <InteractiveObject
+              onClick={() => {
+                setCoffeeMessage(true);
+                window.setTimeout(() => setCoffeeMessage(false), 2600);
+              }}
+              aria-label="Coffee Cup"
+              style={{ width: "48px", flexShrink: 0 }}
+              initial="hidden"
+              animate="visible"
+              variants={itemVariants}
+              custom={7}
+              whileTap={{ scale: 0.94 }}
+            >
+              <CoffeeMugWrap style={{ padding: "4px" }}>
+                <SteamWrap $active={coffeeMessage} aria-hidden="true" style={{ top: "-16px" }}>
+                  <span style={{ height: "10px" }} />
+                  <span style={{ height: "12px" }} />
+                </SteamWrap>
+                {coffeeMessage && (
+                  <CoffeeBubble
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    style={{ fontSize: "0.6rem", padding: "0.25rem 0.45rem" }}
+                  >
+                    Coffee + Code
+                  </CoffeeBubble>
+                )}
+                <Mug style={{ width: "30px", height: "30px", borderWidth: "2px" }} />
+              </CoffeeMugWrap>
+            </InteractiveObject>
+          </MobileDeskRow>
+        </MobileDeskSurface>
       </MobileWorkspace>
     </SceneWrapper>
   );

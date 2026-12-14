@@ -86,6 +86,10 @@ const WindowBar = styled.div`
   padding: 0.85rem 1.25rem;
   background: rgba(28, 33, 44, 0.85);
   border-bottom: 1px solid ${theme.colors.border};
+
+  @media (max-width: 768px) {
+    display: none;
+  }
 `;
 
 const WindowTitle = styled.div`
@@ -147,7 +151,7 @@ const FileSidebar = styled.aside<{ $mobileOpen: boolean }>`
   height: fit-content;
 
   @media (max-width: 768px) {
-    padding: 0.65rem 0.85rem;
+    display: none;
   }
 `;
 
@@ -244,23 +248,26 @@ const MutedText = styled.p`
 
 const ProjectGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: 1.15rem;
 `;
 
 const ProjectCardImgWrap = styled.div`
   width: 100%;
-  height: 145px;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  background: #0b0d11;
+  background: #090b0f;
   margin-bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
   img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 `;
@@ -308,22 +315,22 @@ const DeviceTag = styled.span`
 
 const CaseStudyImageWrap = styled.div`
   width: 100%;
-  height: 280px;
+  aspect-ratio: 16 / 9;
+  max-height: 360px;
   border-radius: ${theme.radii.md};
   border: 1px solid ${theme.colors.border};
-  background: #0b0d11;
+  background: #090b0f;
   overflow: hidden;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
-
-  @media (max-width: 640px) {
-    height: 200px;
-  }
+  display: flex;
+  align-items: center;
+  justify-content: center;
 `;
 
 const CaseStudyImage = styled.img<{ $loaded: boolean }>`
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   opacity: ${(p) => (p.$loaded ? 1 : 0)};
   transition: opacity 0.35s ease;
 `;
