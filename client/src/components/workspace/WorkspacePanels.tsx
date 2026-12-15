@@ -124,6 +124,14 @@ const WindowBody = styled.div`
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 
+  @media (max-width: 768px) {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
   @media (max-width: 640px) {
     padding: 1.15rem;
   }
@@ -458,6 +466,81 @@ const SecondaryBtn = styled.a`
   &:hover {
     border-color: ${theme.colors.accent};
     color: ${theme.colors.accent};
+  }
+`;
+
+const ResumeHeader = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+
+    h2 {
+      font-size: 1.25rem;
+    }
+  }
+`;
+
+const ResumeActions = styled.div`
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+
+  @media (max-width: 640px) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+
+    a {
+      justify-content: center;
+      font-size: 0.74rem;
+      padding: 0.6rem 0.65rem;
+      white-space: nowrap;
+    }
+  }
+`;
+
+const ResumeFrameWrap = styled.div`
+  width: 100%;
+  border-radius: ${theme.radii.md};
+  border: 1px solid ${theme.colors.border};
+  background: #141820;
+  overflow: hidden;
+
+  @media (max-width: 640px) {
+    display: none;
+  }
+`;
+
+const ResumeFrame = styled.iframe`
+  width: 100%;
+  height: 65vh;
+  border: none;
+  display: block;
+`;
+
+const MobileResumeImgWrap = styled.a`
+  display: none;
+  width: 100%;
+  margin: 0.25rem auto 0;
+  border-radius: ${theme.radii.md};
+  overflow: hidden;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  @media (max-width: 640px) {
+    display: block;
   }
 `;
 
@@ -904,7 +987,7 @@ const WorkspacePanels: React.FC<WorkspacePanelsProps> = ({
                       </TechBadge>
                     ))}
                   </TagRow>
-                  <DeviceTag>Preview: {project.previewDevice} →</DeviceTag>
+                  <DeviceTag>More Info →</DeviceTag>
                 </ProjectFolderCard>
               ))}
             </ProjectGrid>
@@ -1293,12 +1376,12 @@ const WorkspacePanels: React.FC<WorkspacePanelsProps> = ({
 
           {activeSection === "resume" && (
             <ContentPane>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
+              <ResumeHeader>
                 <div>
                   <Eyebrow>Document Viewer</Eyebrow>
                   <SectionHeading>{developerProfile.resumeFileName}</SectionHeading>
                 </div>
-                <div style={{ display: "flex", gap: "0.65rem", flexWrap: "wrap" }}>
+                <ResumeActions>
                   <SecondaryBtn
                     href={`${process.env.PUBLIC_URL}/resume.pdf`}
                     target="_blank"
@@ -1312,19 +1395,27 @@ const WorkspacePanels: React.FC<WorkspacePanelsProps> = ({
                   >
                     Download PDF ↓
                   </PrimaryBtn>
-                </div>
-              </div>
-              <iframe
-                src={`${process.env.PUBLIC_URL}/resume.pdf?v=2#toolbar=0&navpanes=0`}
-                title="Kaviya Venkatesh Resume"
-                style={{
-                  width: "100%",
-                  height: "65vh",
-                  borderRadius: theme.radii.md,
-                  border: `1px solid ${theme.colors.border}`,
-                  background: "#fff",
-                }}
-              />
+                </ResumeActions>
+              </ResumeHeader>
+              <ResumeFrameWrap>
+                <ResumeFrame
+                  src={`${process.env.PUBLIC_URL}/resume.pdf?v=3#toolbar=0&navpanes=0&zoom=page-width`}
+                  title="Kaviya Venkatesh Resume"
+                />
+              </ResumeFrameWrap>
+
+              <MobileResumeImgWrap
+                href={`${process.env.PUBLIC_URL}/resume.pdf`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open full Kaviya Venkatesh Resume PDF"
+              >
+                <img
+                  src={`${process.env.PUBLIC_URL}/resume-mobile.png`}
+                  alt="Kaviya Venkatesh Resume"
+                  decoding="async"
+                />
+              </MobileResumeImgWrap>
             </ContentPane>
           )}
 

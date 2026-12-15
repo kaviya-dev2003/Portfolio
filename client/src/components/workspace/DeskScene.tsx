@@ -1802,24 +1802,28 @@ const DeskScene: React.FC<DeskSceneProps> = ({
             <InteractiveObject
               onClick={() => onSelectSection("phone")}
               aria-label="Phone — Mobile Project Showcase"
-              style={{ width: "86px", flexShrink: 0 }}
+              style={{ width: "66px", flexShrink: 0 }}
               initial="hidden"
               animate="visible"
               variants={itemVariants}
               custom={4}
               whileTap={{ scale: 0.96 }}
             >
-              <PhoneBody style={{ borderRadius: "16px", padding: "0.28rem" }}>
-                <PhoneScreen style={{ minHeight: "98px", borderRadius: "12px", padding: "0.35rem" }}>
-                  <PhoneNotch style={{ width: "26px", height: "4px", marginBottom: "0.2rem" }} />
+              <PhoneBody style={{ borderRadius: "16px", padding: "0.24rem" }}>
+                <PhoneScreen style={{ minHeight: "122px", borderRadius: "12px", padding: "0.3rem 0.28rem 0.35rem" }}>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontFamily: theme.fonts.mono, fontSize: "0.42rem", color: theme.colors.muted, marginBottom: "0.2rem" }}>
+                    <span>9:41</span>
+                    <PhoneNotch style={{ width: "20px", height: "4px", margin: 0 }} />
+                    <span>5G</span>
+                  </div>
                   <img
                     src={mobilePreviewProject.image}
                     alt={mobilePreviewProject.title}
                     loading="lazy"
                     decoding="async"
-                    style={{ width: "100%", height: "42px", objectFit: "cover", borderRadius: "4px" }}
+                    style={{ width: "100%", height: "46px", objectFit: "cover", borderRadius: "4px" }}
                   />
-                  <div style={{ fontFamily: theme.fonts.mono, fontSize: "0.5rem", color: theme.colors.accent, marginTop: "0.2rem" }}>
+                  <div style={{ fontFamily: theme.fonts.mono, fontSize: "0.46rem", color: theme.colors.accent, marginTop: "0.25rem", textAlign: "center" }}>
                     MOBILE UI →
                   </div>
                 </PhoneScreen>
@@ -1828,20 +1832,20 @@ const DeskScene: React.FC<DeskSceneProps> = ({
           </MobileDeskRow>
 
           {/* Front Desk Row: Resume Folder + Keyboard + Coffee */}
-          <MobileDeskRow style={{ alignItems: "flex-end", paddingTop: "0.2rem" }}>
+          <MobileDeskRow style={{ alignItems: "flex-end", paddingTop: "0.2rem", gap: "0.45rem" }}>
             <InteractiveObject
               onClick={() => onSelectSection("resume")}
               aria-label="Resume Folder"
-              style={{ width: "92px", flexShrink: 0 }}
+              style={{ width: "76px", flexShrink: 0 }}
               initial="hidden"
               animate="visible"
               variants={itemVariants}
               custom={5}
               whileTap={{ scale: 0.96 }}
             >
-              <FolderTab style={{ width: "44px", height: "8px", marginLeft: "6px" }} />
-              <FolderBody style={{ padding: "0.45rem 0.55rem", borderRadius: "4px 7px 7px 7px" }}>
-                <div style={{ fontFamily: theme.fonts.mono, fontSize: "0.55rem", color: theme.colors.accent }}>
+              <FolderTab style={{ width: "36px", height: "7px", marginLeft: "5px" }} />
+              <FolderBody style={{ padding: "0.4rem 0.45rem", borderRadius: "4px 7px 7px 7px" }}>
+                <div style={{ fontFamily: theme.fonts.mono, fontSize: "0.5rem", color: theme.colors.accent }}>
                   RESUME.pdf
                 </div>
               </FolderBody>
@@ -1850,25 +1854,25 @@ const DeskScene: React.FC<DeskSceneProps> = ({
             <InteractiveObject
               onClick={() => onSelectSection("experience")}
               aria-label="Keyboard — Experience & Quick Nav"
-              style={{ flex: 1 }}
+              style={{ flex: 1, minWidth: 0 }}
               initial="hidden"
               animate="visible"
               variants={itemVariants}
               custom={6}
               whileTap={{ scale: 0.97 }}
             >
-              <KeyboardDeck style={{ padding: "0.35rem 0.45rem", gap: "3px" }}>
-                <KeyRow>
-                  <KeyCap $accent style={{ height: "7px" }} />
-                  <KeyCap style={{ height: "7px" }} />
-                  <KeyCap style={{ height: "7px" }} />
-                  <KeyCap style={{ height: "7px" }} />
-                  <KeyCap style={{ height: "7px" }} />
+              <KeyboardDeck style={{ width: "100%", boxSizing: "border-box", padding: "0.35rem 0.35rem", gap: "3px" }}>
+                <KeyRow style={{ gap: "2px" }}>
+                  <KeyCap $accent style={{ height: "7px", minWidth: 0 }} />
+                  <KeyCap style={{ height: "7px", minWidth: 0 }} />
+                  <KeyCap style={{ height: "7px", minWidth: 0 }} />
+                  <KeyCap style={{ height: "7px", minWidth: 0 }} />
+                  <KeyCap style={{ height: "7px", minWidth: 0 }} />
                 </KeyRow>
-                <KeyRow>
-                  <KeyCap style={{ height: "7px" }} />
-                  <KeyCap $wide={3} style={{ height: "7px" }} />
-                  <KeyCap $accent style={{ height: "7px" }} />
+                <KeyRow style={{ gap: "2px" }}>
+                  <KeyCap style={{ height: "7px", minWidth: 0 }} />
+                  <KeyCap $wide={3} style={{ height: "7px", minWidth: 0 }} />
+                  <KeyCap $accent style={{ height: "7px", minWidth: 0 }} />
                 </KeyRow>
               </KeyboardDeck>
             </InteractiveObject>
@@ -1879,7 +1883,7 @@ const DeskScene: React.FC<DeskSceneProps> = ({
                 window.setTimeout(() => setCoffeeMessage(false), 2600);
               }}
               aria-label="Coffee Cup"
-              style={{ width: "48px", flexShrink: 0 }}
+              style={{ width: "40px", flexShrink: 0 }}
               initial="hidden"
               animate="visible"
               variants={itemVariants}
